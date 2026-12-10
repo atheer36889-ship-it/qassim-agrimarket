@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Qassim AgriMarket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cart-wrap { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
+        .cart-item {
+            display: flex; align-items: center; gap: 15px;
+            background: white; border-radius: 12px; padding: 12px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .cart-item .info { flex: 1; }
+        .cart-item h3 { margin: 0 0 5px; color: #2e7d32; }
+        .qty { display: flex; align-items: center; gap: 8px; }
+        .qty button {
+            width: 30px; height: 30px; border: none; border-radius: 50%;
+            background: #2e7d32; color: white; font-size: 18px; cursor: pointer;
+        }
+        .remove { background: #c62828 !important; }
+        .total-box {
+            background: white; border-radius: 12px; padding: 20px;
+            margin-top: 20px; text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .total-box h2 { margin: 0 0 15px; color: #2e7d32; }
+        .clear-btn {
+            background: #c62828; color: white; border: none;
+            padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px;
+        }
+        .empty { text-align: center; padding: 40px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">QASSIM AGRIMARKET</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="unaizah.html">Unaizah Farm</a>
+        <a href="buraydah.html">Buraydah Farm</a>
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+        <a href="rass.html">Al Rass Farm</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="farms" style="margin-top:120px;">
+    <h2 class="section-title">Your Cart 🛒</h2>
+    <div class="cart-wrap">
+        <div id="cart-items"></div>
+        <div id="cart-total"></div>
+    </div>
+</section>
+
+<script>
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart') || '[]');
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    render();
+}
+
+function changeQty(id, delta) {
+    const cart = getCart();
+    const item = cart.find(x => x.product_id === id);
+    if (!item) return;
+    item.qty += delta;
+    saveCart(cart.filter(x => x.qty > 0));
+}
+
+function removeItem(id) {
+    saveCart(getCart().filter(x => x.product_id !== id));
+}
+
+function clearCart() {
+    saveCart([]);
+}
+
+function render() {
+    const cart = getCart();
+    const itemsEl = document.getElementById('cart-items');
+    const totalEl = document.getElementById('cart-total');
+
+    if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="empty">Your cart is empty</div>';
+        totalEl.innerHTML = '';
+        return;
+    }
+
+    itemsEl.innerHTML = cart.map(i => `
+        <div class="cart-item">
+            <img src="${i.image}">
+            <div class="info">
+                <h3>${i.name}</h3>
+                <div>${i.price} SAR</div>
+            </div>
+            <div class="qty">
+                <button onclick="changeQty(${i.product_id}, -1)">-</button>
+                <span>${i.qty}</span>
+                <button onclick="changeQty(${i.product_id}, 1)">+</button>
+            </div>
+            <div><strong>${(i.price * i.qty).toFixed(2)} SAR</strong></div>
+            <button class="qty remove" onclick="removeItem(${i.product_id})"
+                style="width:30px;height:30px;border:none;border-radius:50%;color:white;cursor:pointer;">✕</button>
+        </div>
+    `).join('');
+
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    totalEl.innerHTML = `
+        <div class="total-box">
+            <h2>Total: ${total.toFixed(2)} SAR</h2>
+           <div style="margin:10px 0;">
+    <label style="cursor:pointer;">
+        <input type="radio" name="payment" value="cash" checked style="width:auto;">
+        Cash on Delivery
+    </label>
+</div>
+            <button class="clear-btn" style="background:#2e7d32;" onclick="placeOrder()">Place Order</button>
+            <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    `;
+}
+
+async function placeOrder() {
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!user) {
+        alert('Please log in first');
+        location = 'login.html';
+        return;
+    }
+    const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ consumer_id: user.user_id, items: getCart() })
+    });
+    const data = await res.json();
+    if (data.ok) {
+        localStorage.setItem('cart', '[]');
+        document.getElementById('cart-items').innerHTML =
+            '<div class="empty" style="color:#2e7d32;">&#9989; Order placed successfully!<br>Order number: ' +
+            data.order_id + '<br>Payment: Cash on Delivery</div>';
+        document.getElementById('cart-total').innerHTML = '';
+        if (typeof updateCartCount === 'function') updateCartCount();
+    } else {
+        alert('Something went wrong, please try again');
+    }
+}
+
+render();
+</script>
+
+</body>
+</html> 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="a.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1926"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Categories" custom_title="0" dock_id="1" table="4,10:mainCategories"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000012d00ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">ALTER TABLE Products ADD COLUMN image TEXT;
+
+UPDATE Products SET image='images/grapes.png' WHERE product_name='Fresh Grapes';
+UPDATE Products SET image='images/dates.png' WHERE product_name='Premium Dates';
+UPDATE Products SET image='images/cucumbers.png' WHERE product_name='Cucumbers';
+UPDATE Products SET image='images/potatoes.png' WHERE product_name='Potatoes';
+UPDATE Products SET image='images/lettuce.png' WHERE product_name='Organic Lettuce';
+UPDATE Products SET image='images/strawberries.png' WHERE product_name='Strawberries';
+UPDATE Products SET image='images/oranges.png' WHERE product_name='Fresh Oranges';
+UPDATE Products SET image='https://images.unsplash.com/photo-1561136594-7f68413baa99' WHERE product_name='Tomatoes';
+UPDATE Products SET image='https://images.unsplash.com/photo-1582515073490-39981397c445' WHERE product_name IN ('Carrots','Fresh Carrots');
+UPDATE Products SET image='https://images.unsplash.com/photo-1542838132-92c53300491e' WHERE product_name='Green Vegetables';
+UPDATE Products SET image='https://images.unsplash.com/photo-1567306226416-28f0efdc88ce' WHERE product_name='Fresh Apples';</sql><current_tab id="0"/></tab_sql></sqlb_project>

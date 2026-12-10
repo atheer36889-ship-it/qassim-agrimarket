@@ -1,0 +1,75 @@
+<!-- NAVBAR -->
+<header>
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="unaizah.html">Unaizah Farm</a>
+        <a href="buraydah.html">Buraydah Farm</a>
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+        <a href="rass.html">Al Rass Farm</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- PRODUCT DETAILS SECTION -->
+<section class="product-details-container">
+    <div class="product-details-card">
+        <div class="product-image-box">
+            <img id="product-img" src="https://images.unsplash.com/photo-1560493676-04071c5f467b" alt="Product Image">
+        </div>
+        <div class="product-info-box">
+            <span class="farm-name" id="product-farm">Unaizah Farm</span>
+            <h1 id="product-title">Fresh Tomatoes</h1>
+            <p class="price" id="product-price">15 SAR</p>
+            
+            <div class="detail-item">
+                <strong>Quantity Available:</strong> 
+                <span id="product-qty">50 Kg</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Description:</strong>
+                <p id="product-desc">
+                    Fresh, locally grown organic tomatoes from Unaizah farms. Rich in flavor, pesticide-free, and harvested daily to guarantee maximum quality and nutrition.
+                </p>
+            </div>
+
+            <a href="products.html" class="back-btn">← Back to Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>QASSIM AGRIMARKET</h3>
+    <p>Fresh Products Directly From Farms</p>
+    <span>Made in 2026 ©️</span>
+</footer>
+
+<!-- JS DYNAMIC DATA LOADING (JavaScript) -->
+<script>
+    // إمكانية القراءة الديناميكية عبر رابط URL إذا أردتِ
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if(urlParams.get('title')) {
+        document.getElementById('product-title').textContent = urlParams.get('title');
+    }
+    if(urlParams.get('price')) {
+        document.getElementById('product-price').textContent = urlParams.get('price');
+    }
+    if(urlParams.get('farm')) {
+        document.getElementById('product-farm').textContent = urlParams.get('farm');
+    }
+    if(urlParams.get('img')) {
+        document.getElementById('product-img').src = urlParams.get('img');
+    }
+    if(urlParams.get('qty')) {
+        document.getElementById('product-qty').textContent = urlParams.get('qty');
+    }
+    if(urlParams.get('desc')) {
+        document.getElementById('product-desc').textContent = urlParams.get('desc');
+    }
+</script>

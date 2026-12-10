@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bukairiyah Farm</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="unaizah.html">Unaizah Farm</a>
+
+        <a href="buraydah.html">Buraydah Farm</a>
+
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+
+        <a href="rass.html">Al Rass Farm</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="farms" style="margin-top:120px;">
+
+    <h2 class="section-title">
+        Bukairiyah Farm Products
+    </h2>
+
+  <div class="farm-container" id="products"></div>
+
+</section>
+
+<footer>
+
+    <h3>QASSIM AGRIMARKET</h3>
+
+    <p>
+        Fresh Products Directly From Farms
+    </p>
+
+    <span>
+        Made in 2026 ©
+    </span>
+
+</footer>
+<script src="cart.js"></script>
+<script>
+fetch('/api/farm-products?farm=1')
+  .then(r => r.json())
+  .then(list => {
+    window.products = list;
+    document.getElementById('products').innerHTML = list.map(p => `
+      <div class="farm-card">
+        <img src="${p.image}">
+        <div class="farm-info">
+          <h3>${p.product_name}</h3>
+          <p>${p.description}</p>
+          <a href="#" onclick="addToCart(${p.product_id}); return false;">
+            ${p.price} SAR - Add to Cart
+          </a>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+
+</html>
