@@ -1,0 +1,1687 @@
+﻿===== bukairiyah.html =====
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bukairiyah Farm</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="unaizah.html">Unaizah Farm</a>
+
+        <a href="buraydah.html">Buraydah Farm</a>
+
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+
+        <a href="rass.html">Al Rass Farm</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="farms" style="margin-top:120px;">
+
+    <h2 class="section-title">
+        Bukairiyah Farm Products
+    </h2>
+
+  <div class="farm-container" id="products"></div>
+
+</section>
+
+<footer>
+
+    <h3>QASSIM AGRIMARKET</h3>
+
+    <p>
+        Fresh Products Directly From Farms
+    </p>
+
+    <span>
+        Made in 2026 Â©
+    </span>
+
+</footer>
+<script src="cart.js"></script>
+<script>
+fetch('/api/farm-products?farm=1')
+  .then(r => r.json())
+  .then(list => {
+    window.products = list;
+    document.getElementById('products').innerHTML = list.map(p => `
+      <div class="farm-card">
+        <img src="${p.image}">
+        <div class="farm-info">
+          <h3>${p.product_name}</h3>
+          <p>${p.description}</p>
+          <a href="#" onclick="addToCart(${p.product_id}); return false;">
+            ${p.price} SAR - Add to Cart
+          </a>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+
+</html>
+===== buraydah.html =====
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buraydah Farm</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="unaizah.html">Unaizah Farm</a>
+
+        <a href="buraydah.html">Buraydah Farm</a>
+
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+
+        <a href="rass.html">Al Rass Farm</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="farms" style="margin-top:120px;">
+
+    <h2 class="section-title">
+        Buraydah Farm Products
+    </h2>
+
+    <div class="farm-container" id="products"></div>
+
+</section>
+
+<footer>
+
+    <h3>QASSIM AGRIMARKET</h3>
+
+    <p>
+        Fresh Products Directly From Farms
+    </p>
+
+    <span>
+        Made in 2026 Â©
+    </span>
+
+</footer>
+<script src="cart.js"></script>
+<script>
+fetch('/api/farm-products?farm=1')
+  .then(r => r.json())
+  .then(list => {
+    window.products = list;
+    document.getElementById('products').innerHTML = list.map(p => `
+      <div class="farm-card">
+        <img src="${p.image}">
+        <div class="farm-info">
+          <h3>${p.product_name}</h3>
+          <p>${p.description}</p>
+          <a href="#" onclick="addToCart(${p.product_id}); return false;">
+            ${p.price} SAR - Add to Cart
+          </a>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+
+</html>
+===== cart.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Qassim AgriMarket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .cart-wrap { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
+        .cart-item {
+            display: flex; align-items: center; gap: 15px;
+            background: white; border-radius: 12px; padding: 12px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .cart-item .info { flex: 1; }
+        .cart-item h3 { margin: 0 0 5px; color: #2e7d32; }
+        .qty { display: flex; align-items: center; gap: 8px; }
+        .qty button {
+            width: 30px; height: 30px; border: none; border-radius: 50%;
+            background: #2e7d32; color: white; font-size: 18px; cursor: pointer;
+        }
+        .remove { background: #c62828 !important; }
+        .total-box {
+            background: white; border-radius: 12px; padding: 20px;
+            margin-top: 20px; text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .total-box h2 { margin: 0 0 15px; color: #2e7d32; }
+        .clear-btn {
+            background: #c62828; color: white; border: none;
+            padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 16px;
+        }
+        .empty { text-align: center; padding: 40px; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">QASSIM AGRIMARKET</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="unaizah.html">Unaizah Farm</a>
+        <a href="buraydah.html">Buraydah Farm</a>
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+        <a href="rass.html">Al Rass Farm</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="farms" style="margin-top:120px;">
+    <h2 class="section-title">Your Cart ðŸ›’</h2>
+    <div class="cart-wrap">
+        <div id="cart-items"></div>
+        <div id="cart-total"></div>
+    </div>
+</section>
+
+<script>
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart') || '[]');
+}
+
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    render();
+}
+
+function changeQty(id, delta) {
+    const cart = getCart();
+    const item = cart.find(x => x.product_id === id);
+    if (!item) return;
+    item.qty += delta;
+    saveCart(cart.filter(x => x.qty > 0));
+}
+
+function removeItem(id) {
+    saveCart(getCart().filter(x => x.product_id !== id));
+}
+
+function clearCart() {
+    saveCart([]);
+}
+
+function render() {
+    const cart = getCart();
+    const itemsEl = document.getElementById('cart-items');
+    const totalEl = document.getElementById('cart-total');
+
+    if (cart.length === 0) {
+        itemsEl.innerHTML = '<div class="empty">Your cart is empty</div>';
+        totalEl.innerHTML = '';
+        return;
+    }
+
+    itemsEl.innerHTML = cart.map(i => `
+        <div class="cart-item">
+            <img src="${i.image}">
+            <div class="info">
+                <h3>${i.name}</h3>
+                <div>${i.price} SAR</div>
+            </div>
+            <div class="qty">
+                <button onclick="changeQty(${i.product_id}, -1)">-</button>
+                <span>${i.qty}</span>
+                <button onclick="changeQty(${i.product_id}, 1)">+</button>
+            </div>
+            <div><strong>${(i.price * i.qty).toFixed(2)} SAR</strong></div>
+            <button class="qty remove" onclick="removeItem(${i.product_id})"
+                style="width:30px;height:30px;border:none;border-radius:50%;color:white;cursor:pointer;">âœ•</button>
+        </div>
+    `).join('');
+
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    totalEl.innerHTML = `
+        <div class="total-box">
+            <h2>Total: ${total.toFixed(2)} SAR</h2>
+           <div style="margin:10px 0;">
+    <label style="cursor:pointer;">
+        <input type="radio" name="payment" value="cash" checked style="width:auto;">
+        Cash on Delivery
+    </label>
+</div>
+            <button class="clear-btn" style="background:#2e7d32;" onclick="placeOrder()">Place Order</button>
+            <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+        </div>
+    `;
+}
+
+async function placeOrder() {
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!user) {
+        alert('Please log in first');
+        location = 'login.html';
+        return;
+    }
+    const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ consumer_id: user.user_id, items: getCart() })
+    });
+    const data = await res.json();
+    if (data.ok) {
+        localStorage.setItem('cart', '[]');
+        document.getElementById('cart-items').innerHTML =
+            '<div class="empty" style="color:#2e7d32;">&#9989; Order placed successfully!<br>Order number: ' +
+            data.order_id + '<br>Payment: Cash on Delivery</div>';
+        document.getElementById('cart-total').innerHTML = '';
+        if (typeof updateCartCount === 'function') updateCartCount();
+    } else {
+        alert('Something went wrong, please try again');
+    }
+}
+
+render();
+</script>
+
+</body>
+</html> 
+===== contact.html =====
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="unaizah.html">Unaizah Farm</a>
+
+        <a href="buraydah.html">Buraydah Farm</a>
+
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+
+        <a href="rass.html">Al Rass Farm</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="about" style="margin-top:120px;">
+
+    <div class="about-text">
+
+        <span>CONTACT US</span>
+
+        <h2>
+            Get In Touch
+        </h2>
+
+        <p>
+            Email: qassimagrimarket@gmail.com
+        </p>
+
+        <p>
+            Phone: +966 500000000
+        </p>
+
+        <p>
+            Instagram: @QassimAgriMarket
+        </p>
+
+    </div>
+
+    <div class="about-image">
+
+        <img src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95">
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>QASSIM AGRIMARKET</h3>
+
+    <p>
+        Connecting Farms and Consumers
+    </p>
+
+    <span>
+        Made in 2026 Â©
+    </span>
+
+</footer>
+<script src="cart.js"></script>
+</body>
+
+</html>
+===== index.html =====
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QASSIM AGRIMARKET</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!â€” NAVBAR â€”>
+
+    <header>
+
+        <div class="logo">
+            QASSIM AGRIMARKET
+        </div>
+
+        <nav>
+            <a href="login.html">Login</a>
+            <a href="index.html">Home</a>
+            <a href="unaizah.html">Unaizah Farm</a>
+            <a href="buraydah.html">Buraydah Farm</a>
+            <a href="bukairiyah.html">Bukairiyah Farm</a>
+            <a href="rass.html">Al Rass Farm</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </header>
+
+    <!â€” HERO SECTION â€”>
+
+    <section class="hero">
+
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>
+                QASSIM AGRIMARKET
+            </h1>
+
+            <p>
+                A modern agricultural marketplace platform that connects
+                farms across Al-Qassim with consumers through fresh,
+                high-quality local products.
+            </p>
+
+            <a href="unaizah.html" class="hero-btn">
+                Explore Farms
+            </a>
+
+        </div>
+
+    </section>
+
+    <!â€” ABOUT â€”>
+
+    <section class="about">
+
+        <div class="about-text">
+
+            <span>ABOUT PLATFORM</span>
+
+            <h2>
+                Fresh Products Directly From Farms
+            </h2>
+
+            <p>
+                QASSIM AGRIMARKET provides consumers with direct access
+                to farms in Al-Qassim region. The platform helps farms
+                showcase their products while allowing customers to
+                purchase fresh vegetables, fruits, and organic products
+                easily.
+            </p>
+
+        </div>
+
+        <div class="about-image">
+
+            <img src="images/about.jpg">
+
+        </div>
+
+    </section>
+
+    <!â€” FARMS â€”>
+
+    <section class="farms">
+
+        <h2 class="section-title">
+            Featured Farms
+        </h2>
+
+        <div class="farm-container">
+
+            <!â€” FARM â€”>
+
+            <div class="farm-card">
+
+                <img src="images/unaizah.jpg">
+
+                <div class="farm-info">
+
+                    <h3>Unaizah Farm</h3>
+
+                    <p>
+                        Premium grapes and organic vegetables.
+                    </p>
+
+                    <a href="unaizah.html">
+                        View Products
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!â€” FARM â€”>
+
+            <div class="farm-card">
+
+                <img src="images/buraydah-farm.png">
+
+                <div class="farm-info">
+
+                    <h3>Buraydah Farm</h3>
+
+                    <p>
+                        Fresh dates and local agricultural products.
+                    </p>
+
+                    <a href="buraydah.html">
+                        View Products
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!â€” FARM â€”>
+
+            <div class="farm-card">
+
+                <img src="images/bukairiyah-farm.png">
+
+                <div class="farm-info">
+
+                    <h3>Bukairiyah Farm</h3>
+
+                    <p>
+                        Organic fruits and natural farm products.
+                    </p>
+
+                    <a href="bukairiyah.html">
+                        View Products
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!â€” FARM â€”>
+
+            <div class="farm-card">
+
+                <img src="images/rass-farm.png">
+
+                <div class="farm-info">
+
+                    <h3>Al Rass Farm</h3>
+
+                    <p>
+                        Organic fruits and natural farm products.
+                    </p>
+
+                    <a href="rass.html">
+                        View Products
+                    </a>
+</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        <h3>QASSIM AGRIMARKET</h3>
+
+        <p>
+            Fresh Products Directly From Farms
+        </p>
+
+        <span>
+            Made in 2026 Â©
+        </span>
+
+    </footer>
+<script src="cart.js"></script>
+</body>
+
+</html>
+===== login.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Qassim AgriMarket</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.login-box{
+background: white;
+padding: 30px;
+border-radius: 10px;
+width: 320px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+text-align: center;
+}
+.login-box h2{
+margin-bottom: 20px;
+color: #2e7d32;
+}
+input, select {
+width: 100%;
+padding: 10px;
+margin: 10px 0;
+border: 1px solid #ccc;
+border-radius: 5px;
+box-sizing: border-box;
+font-size: 14px;
+background-color: #fff;
+}
+button{
+width: 100%;
+padding: 10px;
+background-color: #2e7d32;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+margin-top: 10px;
+transition: 0.3s;
+}
+button:hover{
+background-color: #1b5e20;
+}
+</style>
+</head>
+<body>
+<div class="login-box">
+<h2>Login</h2>
+<form id="loginForm">
+<select id="user-role" required>
+    <option value="" disabled selected>Select User Role</option>
+    <option value="Consumer">Consumer / Customer (Ù…Ø³ØªÙÙŠØ¯)</option>
+    <option value="Farm_Owner">Farmer (Ù…Ø²Ø§Ø±Ø¹)</option>
+</select>
+
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Login</button>
+<p id="msg" style="color:red;"></p>
+</form>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const res = await fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      role: document.getElementById('user-role').value
+    })
+  })
+  const data = await res.json();
+  if (data.ok) {
+    localStorage.setItem('user', JSON.stringify(data.user));
+    window.location.href = 'index.html';
+  } else {
+    document.getElementById('msg').textContent = 'Wrong email, password, or role';
+  }
+});
+</script>
+</body>
+</html>
+===== product-details.html =====
+<!-- NAVBAR -->
+<header>
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="unaizah.html">Unaizah Farm</a>
+        <a href="buraydah.html">Buraydah Farm</a>
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+        <a href="rass.html">Al Rass Farm</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- PRODUCT DETAILS SECTION -->
+<section class="product-details-container">
+    <div class="product-details-card">
+        <div class="product-image-box">
+            <img id="product-img" src="https://images.unsplash.com/photo-1560493676-04071c5f467b" alt="Product Image">
+        </div>
+        <div class="product-info-box">
+            <span class="farm-name" id="product-farm">Unaizah Farm</span>
+            <h1 id="product-title">Fresh Tomatoes</h1>
+            <p class="price" id="product-price">15 SAR</p>
+            
+            <div class="detail-item">
+                <strong>Quantity Available:</strong> 
+                <span id="product-qty">50 Kg</span>
+            </div>
+
+            <div class="detail-item">
+                <strong>Description:</strong>
+                <p id="product-desc">
+                    Fresh, locally grown organic tomatoes from Unaizah farms. Rich in flavor, pesticide-free, and harvested daily to guarantee maximum quality and nutrition.
+                </p>
+            </div>
+
+            <a href="products.html" class="back-btn">â† Back to Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>QASSIM AGRIMARKET</h3>
+    <p>Fresh Products Directly From Farms</p>
+    <span>Made in 2026 Â©ï¸</span>
+</footer>
+
+<!-- JS DYNAMIC DATA LOADING (JavaScript) -->
+<script>
+    // Ø¥Ù…ÙƒØ§Ù†ÙŠØ© Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø¯ÙŠÙ†Ø§Ù…ÙŠÙƒÙŠØ© Ø¹Ø¨Ø± Ø±Ø§Ø¨Ø· URL Ø¥Ø°Ø§ Ø£Ø±Ø¯ØªÙ
+    const urlParams = new URLSearchParams(window.location.search);
+    
+    if(urlParams.get('title')) {
+        document.getElementById('product-title').textContent = urlParams.get('title');
+    }
+    if(urlParams.get('price')) {
+        document.getElementById('product-price').textContent = urlParams.get('price');
+    }
+    if(urlParams.get('farm')) {
+        document.getElementById('product-farm').textContent = urlParams.get('farm');
+    }
+    if(urlParams.get('img')) {
+        document.getElementById('product-img').src = urlParams.get('img');
+    }
+    if(urlParams.get('qty')) {
+        document.getElementById('product-qty').textContent = urlParams.get('qty');
+    }
+    if(urlParams.get('desc')) {
+        document.getElementById('product-desc').textContent = urlParams.get('desc');
+    }
+</script>
+===== products.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="products-section">
+
+    <h1>Our Farms Products</h1>
+
+    <div class="products-container">
+
+        <!-- Farm 1 -->
+        <div class="card">
+    <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b">
+    <h2>Unaizah Farm</h2>
+    <p>Fresh Tomatoes</p>
+    <span>15 SAR</span>
+</div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1576181256399-834e3b3a49bf">
+
+            <h2>Unaizah Farm</h2>
+
+            <p>Fresh Cucumbers</p>
+
+            <span>12 SAR</span>
+        </div>
+
+        <!-- Farm 2 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6">
+
+            <h2>Buraydah Farm</h2>
+
+            <p>Fresh Dates</p>
+
+            <span>30 SAR</span>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b">
+
+            <h2>Buraydah Farm</h2>
+
+            <p>Organic Lettuce</p>
+
+            <span>10 SAR</span>
+        </div>
+
+        <!-- Farm 3 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519996529931-28324d5a630e">
+
+            <h2>Al-Rass Farm</h2>
+
+            <p>Fresh Oranges</p>
+
+            <span>18 SAR</span>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582515073490-39981397c445">
+
+            <h2>Al-Rass Farm</h2>
+
+            <p>Fresh Carrots</p>
+
+            <span>14 SAR</span>
+        </div>
+
+        <!-- Farm 4 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1574226516831-e1dff420e37f">
+
+            <h2>Al-Bukairiyah Farm</h2>
+
+            <p>Fresh Apples</p>
+
+            <span>22 SAR</span>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1603048719539-9ecb4f71632d">
+
+            <h2>Al-Bukairiyah Farm</h2>
+
+            <p>Organic Potatoes</p>
+
+            <span>13 SAR</span>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+===== rass.html =====
+<!DOCTYPE html>
+<head>
+<html lang="en">
+
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Al Rass Farm</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="unaizah.html">Unaizah Farm</a>
+
+        <a href="buraydah.html">Buraydah Farm</a>
+
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+
+        <a href="rass.html">Al Rass Farm</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="farms" style="margin-top:120px;">
+
+    <h2 class="section-title">
+        Al Rass Farm Products
+    </h2>
+
+    <div class="farm-container" id="products"></div>
+
+</section>
+
+<footer>
+
+    <h3>QASSIM AGRIMARKET</h3>
+
+    <p>
+        Fresh Products Directly From Farms
+    </p>
+
+    <span>
+        Made in 2026 Â©
+    </span>
+
+</footer>
+<script src="cart.js"></script>
+<script>
+fetch('/api/farm-products?farm=1')
+  .then(r => r.json())
+  .then(list => {
+    window.products = list;
+    document.getElementById('products').innerHTML = list.map(p => `
+      <div class="farm-card">
+        <img src="${p.image}">
+        <div class="farm-info">
+          <h3>${p.product_name}</h3>
+          <p>${p.description}</p>
+          <a href="#" onclick="addToCart(${p.product_id}); return false;">
+            ${p.price} SAR - Add to Cart
+          </a>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+
+</html>
+===== unaizah.html =====
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unaizah Farm</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        QASSIM AGRIMARKET
+    </div>
+
+    <nav>
+
+        <a href="index.html">Home</a>
+
+        <a href="unaizah.html">Unaizah Farm</a>
+
+        <a href="buraydah.html">Buraydah Farm</a>
+
+        <a href="bukairiyah.html">Bukairiyah Farm</a>
+
+        <a href="rass.html">Al Rass Farm</a>
+
+        <a href="contact.html">Contact</a>
+
+    </nav>
+
+</header>
+
+<section class="farms" style="margin-top:120px;">
+
+    <h2 class="section-title">
+        Unaizah Farm Products
+    </h2>
+
+    <div class="farm-container" id="products"></div>
+
+</section>
+
+<footer>
+
+    <h3>QASSIM AGRIMARKET</h3>
+
+    <p>
+        Fresh Products Directly From Farms
+    </p>
+
+    <span>
+        Made in 2026 Â©
+    </span>
+
+</footer>
+<script src="cart.js"></script>
+<script>
+fetch('/api/farm-products?farm=1')
+  .then(r => r.json())
+  .then(list => {
+    window.products = list;
+    document.getElementById('products').innerHTML = list.map(p => `
+      <div class="farm-card">
+        <img src="${p.image}">
+        <div class="farm-info">
+          <h3>${p.product_name}</h3>
+          <p>${p.description}</p>
+          <a href="#" onclick="addToCart(${p.product_id}); return false;">
+            ${p.price} SAR - Add to Cart
+          </a>
+        </div>
+      </div>
+    `).join('');
+  });
+</script>
+
+</body>
+
+</html>
+===== cart.js =====
+function getCart() {
+  return JSON.parse(localStorage.getItem('cart') || '[]');
+}
+
+function updateCartCount() {
+  const total = getCart().reduce((s, i) => s + i.qty, 0);
+  const el = document.getElementById('cart-count');
+  if (el) el.textContent = total;
+}
+
+function addToCart(id) {
+  const p = window.products.find(x => x.product_id === id);
+  const cart = getCart();
+  const item = cart.find(x => x.product_id === id);
+  if (item) item.qty++;
+  else cart.push({
+    product_id: p.product_id,
+    name: p.product_name,
+    price: p.price,
+    image: p.image,
+    qty: 1
+  });
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.createElement('a');
+  btn.href = 'cart.html';
+  btn.innerHTML = 'ðŸ›’ <span id="cart-count">0</span>';
+  btn.style.cssText = `
+    position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+    background: #2e7d32; color: white; padding: 14px 20px;
+    border-radius: 30px; font-size: 20px; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  `;
+  document.body.appendChild(btn);
+  updateCartCount();
+});
+===== script.js =====
+console.log("QASSIM AGRIMARKET Loaded Successfully");
+===== server.js =====
+const express = require('express');
+const Database = require('better-sqlite3');
+
+const db = new Database('a.db');
+const app = express();
+
+app.use(express.json());
+app.use(express.static(__dirname));
+
+app.get('/api/products', (req, res) => {
+  const rows = db.prepare(`
+    SELECT p.*, f.farm_name
+    FROM Products p
+    JOIN Farms f ON p.farm_id = f.farm_id
+  `).all();
+  res.json(rows);
+});
+
+app.get('/api/farm-products', (req, res) => {
+  const rows = db.prepare(`
+    SELECT p.product_id, p.product_name, p.description, p.price, p.image
+    FROM Products p
+    WHERE p.farm_id = ?
+  `).all(req.query.farm);
+  res.json(rows);
+});
+
+app.post('/api/login', (req, res) => {
+  const { email, password, role } = req.body;
+  const user = db.prepare(
+    'SELECT user_id, full_name, role FROM Users WHERE email=? AND password=? AND role=?'
+  ).get(email, password, role);
+  res.json(user ? { ok: true, user } : { ok: false });
+});
+app.post('/api/orders', (req, res) => {
+  const { consumer_id, items } = req.body;
+  if (!consumer_id || !Array.isArray(items) || items.length === 0) {
+    return res.json({ ok: false });
+  }
+  const orderId = db.prepare(
+    'INSERT INTO Orders (consumer_id) VALUES (?)'
+  ).run(consumer_id).lastInsertRowid;
+  const add = db.prepare(
+    'INSERT INTO Order_details (order_id, product_id, quantity) VALUES (?, ?, ?)'
+  );
+  items.forEach(i => add.run(orderId, i.product_id, i.qty));
+  res.json({ ok: true, order_id: Number(orderId) });
+});
+app.listen(process.env.PORT || 3000, () => {
+  console.log('Server running: http://localhost:3000');
+});
+===== style.css =====
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fff8;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+
+header {
+    width: 100%;
+    height: 90px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 90px;
+
+    background: white;
+
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #14532d;
+    letter-spacing: 1px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+
+    margin-left: 30px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #16a34a;
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+    width: 100%;
+    height: 100vh;
+
+    background-image:
+        url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.45);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    color: white;
+
+    width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 75px;
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+    letter-spacing: 4px;
+}
+
+.hero-content p {
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color: #f0f0f0;
+
+    margin-bottom: 35px;
+}
+
+.hero-btn {
+    display: inline-block;
+
+    padding: 16px 42px;
+
+    background: #16a34a;
+
+    color: white;
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    transition: 0.4s;
+}
+
+.hero-btn:hover {
+    background: #22c55e;
+
+    transform: translateY(-5px);
+}
+
+/* ABOUT */
+
+.about {
+    padding: 120px 100px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 70px;
+}
+
+.about-text {
+    width: 50%;
+}
+
+.about-text span {
+    color: #16a34a;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+.about-text h2 {
+    font-size: 48px;
+
+    color: #14532d;
+
+    margin: 20px 0;
+}
+
+.about-text p {
+    line-height: 2;
+
+    color: #555;
+
+    font-size: 16px;
+}
+
+.about-image {
+    width: 50%;
+}
+
+.about-image img {
+    width: 100%;
+
+    border-radius: 30px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* FARMS */
+
+.farms {
+    padding: 50px 100px 120px;
+}
+
+.section-title {
+    text-align: center;
+
+    color: #14532d;
+
+    font-size: 50px;
+
+    margin-bottom: 60px;
+}
+
+.farm-container {
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+
+    gap: 35px;
+}
+
+.farm-card {
+    background: white;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.farm-card:hover {
+    transform: translateY(-12px);
+}
+
+.farm-card img {
+    width: 100%;
+    height: 260px;
+
+    object-fit: cover;
+}
+
+.farm-info {
+    padding: 30px;
+}
+
+.farm-info h3 {
+    color: #14532d;
+
+    font-size: 26px;
+
+    margin-bottom: 10px;
+}
+
+.farm-info p {
+    color: #666;
+
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.farm-info a {
+    display: inline-block;
+
+    padding: 12px 28px;
+
+    background: #14532d;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 40px;
+
+    transition: 0.3s;
+}
+
+.farm-info a:hover {
+    background: #16a34a;
+}
+
+/* FOOTER */
+
+footer {
+    background: #14532d;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 60px 20px;
+}
+
+footer h3 {
+    font-size: 32px;
+
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #d9d9d9;
+
+    margin-bottom: 20px;
+}
+
+footer span {
+    color: #a7f3d0;
+}
+/* ================= PRODUCT DETAILS STYLES ================= */
+.product-details-container {
+    padding: 140px 100px 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.product-details-card {
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    display: flex;
+    overflow: hidden;
+    max-width: 950px;
+    width: 100%;
+    gap: 40px;
+    padding: 30px;
+}
+
+.product-image-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image-box img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.product-info-box {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-info-box .farm-name {
+    color: #16a34a;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.product-info-box h1 {
+    color: #14532d;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.product-info-box .price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    margin-bottom: 15px;
+    color: #444;
+    line-height: 1.7;
+}
+
+.detail-item strong {
+    color: #14532d;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: #14532d;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 500;
+    width: fit-content;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #16a34a;
+    transform: translateY(-3px);
+}
+
+/* Responsive UI Adjustment */
+@media (max-width: 768px) {
+    .product-details-card {
+        flex-direction: column;
+    }
+    .product-details-container {
+        padding: 120px 20px 50px;
+    }
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+
+    header {
+        height: 90px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        padding: 0 15px;
+    }
+
+    .logo { font-size: 18px; }
+
+    nav {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    nav a {
+        margin: 0 16px 0 0;
+        font-size: 14px;
+    }
+
+    .hero {
+        height: auto;
+        min-height: 100vh;
+        padding: 110px 0 50px;
+    }
+
+    .hero-content {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+        letter-spacing: 1px;
+    }
+
+    .about {
+        flex-direction: column;
+        padding: 60px 20px;
+        gap: 30px;
+    }
+
+    .about-text,
+    .about-image { width: 100%; }
+
+    .about-text h2 { font-size: 30px; }
+
+    .farms { padding: 40px 20px 60px; }
+
+    .section-title {
+        font-size: 32px;
+        margin-bottom: 30px;
+    }
+
+    .farm-container { grid-template-columns: 1fr; }
+
+    .farm-card img { height: 200px; }
+
+    .farm-info { padding: 20px; }
+
+    footer h3 { font-size: 24px; }
+}
+}
